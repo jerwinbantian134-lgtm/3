@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<style>
+html,body{margin:0;padding:0;width:100%;height:100%;font-family:Poppins,sans-serif;background:#001011;display:flex;justify-content:center;align-items:center;}
+.page{position:absolute;width:90%;max-width:600px;height:90%;background:rgba(255,255,255,0.06);border-radius:25px;padding:20px;box-sizing:border-box;text-align:center;opacity:0;transition:0.4s;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.page.active{opacity:1;}
+.profile{width:420px;height:420px;border-radius:50%;object-fit:cover;border:5px solid rgba(255,255,255,0.8);margin-bottom:10px;}
+.page-image{width:135%;max-height:480px;border-radius:15px;border:5px solid rgba(0,255,255,0.8);object-fit:contain;margin:10px 0;}
+.education-image{width:135%;max-height:480px;border-radius:15px;border:5px solid rgba(0,255,255,0.8);object-fit:contain;margin:10px 0;}
+.family-container{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-top:15px;}
+.family-card{flex:1 1 30%;text-align:center;}
+.family-image{width:100%;aspect-ratio:1/1;border-radius:12px;border:4px solid rgba(0,255,255,0.8);object-fit:cover;}
+.family-desc{font-size:1rem;color:white;margin-top:5px;}
+.nav{margin-top:15px;display:flex;gap:15px;justify-content:center;}
+.btn{padding:10px 25px;background:#d3d3d3;color:#013233;border-radius:25px;font-weight:700;cursor:pointer;z-index:9999;user-select:none;transition:0.2s;}
+.btn:hover{background:#00ffe5;transform:scale(1.05);}
+h2{margin:10px 0;color:white;}
+p{color:white;margin:5px 0;font-size:0.95rem;line-height:1.3;}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <img src="profile.jpg.png" class="profile">
+  <h2>WHO I AM</h2>
+  <p>I’ve always been drawn to the digital world, especially how ideas can turn into real opportunities online. Curiosity became a passion for creating digital products that simplify work and help people achieve goals. I enjoy building tools, refining systems, and experimenting to make work efficient and creative.</p>
+  <div class="nav"><div class="btn" onclick="nextPage()">Next</div></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h2>Educational Background</h2>
+  <img src="education.jpg.png" class="education-image">
+  <div class="nav"><div class="btn" onclick="prevPage()">Previous</div><div class="btn" onclick="nextPage()">Next</div></div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h2>My Achievements</h2>
+  <img src="achievements.jpg.png" class="page-image">
+  <div class="nav"><div class="btn" onclick="prevPage()">Previous</div><div class="btn" onclick="nextPage()">Next</div></div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h2>My Family</h2>
+  <div class="family-container">
+    <div class="family-card">
+      <img src="father.jpg.png" class="family-image">
+      <p class="family-desc">A great husband who always shows up for our family. Dependable, consistent, and quietly strong.</p>
+    </div>
+    <div class="family-card">
+      <img src="mother.jpg.png" class="family-image">
+      <p class="family-desc">Loving, warm, and endlessly kind. She gives comfort and resilience while showing true strength.</p>
+    </div>
+    <div class="family-card">
+      <img src="siblings.jpg.png" class="family-image">
+      <p class="family-desc">Camera-shy but full of personality. Their energy brings life and chaos to our home.</p>
+    </div>
+  </div>
+  <div class="nav"><div class="btn" onclick="prevPage()">Previous</div></div>
+</div>
+
+<script>
+let current=1,total=4;
+function show(n){document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('active',i+1===n));}
+function nextPage(){if(current<total)current++;show(current);}
+function prevPage(){if(current>1)current--;show(current);}
+</script>
+
+</body>
+</html>
